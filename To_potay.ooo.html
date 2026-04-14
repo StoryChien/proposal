@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>短影音合作提案｜story.c_rb × potay.ooo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0e0e0c;
+      --surface: #161614;
+      --surface2: #1e1e1b;
+      --border: #2a2a26;
+      --gold: #C9A84C;
+      --gold-light: #e2c47a;
+      --coral: #E07A5F;
+      --cream: #f0e9d8;
+      --text: #e8e4da;
+      --muted: #7a7a70;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 17px;
+      line-height: 1.9;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 0 100px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 72px 48px 56px;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -60px;
+      width: 340px; height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.09) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -40px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(224,122,95,0.06) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hero-eyebrow::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.5;
+    }
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 48px;
+      line-height: 1.15;
+      color: var(--cream);
+      margin-bottom: 10px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+    .hero-sub {
+      font-size: 16px;
+      color: var(--muted);
+      margin-top: 16px;
+      max-width: 480px;
+    }
+    .hero-meta {
+      margin-top: 32px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.22);
+      color: var(--gold);
+      font-size: 12px;
+      padding: 5px 14px;
+      border-radius: 100px;
+    }
+
+    /* ── SECTION TITLE ── */
+    .sec {
+      padding: 52px 48px 24px;
+    }
+    .sec-label {
+      font-size: 12px;
+      letter-spacing: 4px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .sec-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--cream);
+    }
+    .sec-title span { color: var(--gold); }
+
+    /* ── STORY LETTER ── */
+    .letter {
+      margin: 0 48px 32px;
+      padding: 32px 36px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 2px 10px 10px 2px;
+      font-size: 17px;
+      color: #ccc9bc;
+      line-height: 2.1;
+    }
+    .letter p + p { margin-top: 18px; }
+    .letter strong { color: var(--cream); font-weight: 600; }
+    .letter .accent { color: var(--gold-light); font-weight: 600; }
+
+    /* ── PORTFOLIO ── */
+    .portfolio-grid {
+      margin: 0 48px 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+    }
+    @media(max-width:640px){ .portfolio-grid { grid-template-columns: 1fr; } }
+    .pf-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      text-decoration: none;
+      transition: border-color 0.2s, transform 0.2s;
+      display: block;
+    }
+    .pf-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+    .pf-thumb {
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+    }
+    .pf-thumb.a { background: linear-gradient(135deg, #1a2a1a, #2a3a1a); }
+    .pf-thumb.b { background: linear-gradient(135deg, #1a1a2a, #2a1a3a); }
+    .pf-thumb.c { background: linear-gradient(135deg, #2a1a1a, #3a2a1a); }
+    .pf-info { padding: 18px 20px 20px; }
+    .pf-tag {
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .pf-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--cream);
+    }
+    .pf-url {
+      font-size: 13px;
+      color: var(--gold-light);
+      font-weight: 600;
+      margin-top: 8px;
+      letter-spacing: 0.3px;
+    }
+    .pf-arrow {
+      font-size: 13px;
+      color: var(--gold);
+      margin-top: 6px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── QUOTE BLOCK ── */
+    .quote-wrap { margin: 0 48px; }
+    .plan-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .plan-head {
+      padding: 20px 28px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .plan-head-left {}
+    .plan-tag {
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .plan-name {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--cream);
+    }
+    .plan-price-block { text-align: right; flex-shrink: 0; }
+    .plan-price {
+      font-family: 'DM Serif Display', serif;
+      font-size: 36px;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+    .plan-price-unit {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .plan-body { padding: 22px 28px; }
+    .plan-item {
+      display: flex;
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .plan-item:last-child { border-bottom: none; }
+    .plan-icon {
+      width: 28px; height: 28px;
+      border-radius: 6px;
+      background: rgba(201,168,76,0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .plan-item-title { font-size: 17px; font-weight: 600; color: var(--cream); }
+    .plan-item-desc { font-size: 15px; color: var(--muted); margin-top: 3px; }
+    .plan-highlight {
+      margin-top: 16px;
+      padding: 14px 18px;
+      background: rgba(201,168,76,0.07);
+      border: 1px solid rgba(201,168,76,0.18);
+      border-radius: 8px;
+      font-size: 15px;
+      color: #c8c0a8;
+    }
+    .plan-highlight strong { color: var(--gold-light); }
+
+    /* ── PLAN B special ── */
+    .plan-card.featured { border-color: rgba(201,168,76,0.3); }
+    .plan-card.featured .plan-head {
+      background: linear-gradient(135deg, rgba(201,168,76,0.08), transparent);
+    }
+    .featured-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: #0e0e0c;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 3px 10px;
+      border-radius: 100px;
+      margin-bottom: 8px;
+    }
+
+    /* ── TERMS ── */
+    .terms-grid {
+      margin: 0 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media(max-width:600px){ .terms-grid { grid-template-columns: 1fr; } }
+    .terms-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 22px;
+    }
+    .terms-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+    .terms-row {
+      display: flex;
+      gap: 8px;
+      font-size: 15px;
+      color: #bbb;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .terms-row:last-child { border-bottom: none; }
+    .terms-row::before {
+      content: '·';
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* ── CLOSING ── */
+    .closing {
+      margin: 52px 48px 0;
+      padding: 32px 36px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-align: center;
+    }
+    .closing-text {
+      font-family: 'DM Serif Display', serif;
+      font-size: 22px;
+      color: var(--cream);
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .closing-text em { color: var(--gold-light); font-style: italic; }
+    .closing-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .closing-handle {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      margin-top: 60px;
+      padding: 24px 48px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ── DIVIDER ── */
+    .rule {
+      margin: 0 48px;
+      border: none;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">短影音合作提案</div>
+  <h1>讓每一支影片<br><em>直接幫你變現</em></h1>
+  <p class="hero-sub">不只是剪得好看——而是每一個畫面都在推觀眾往下走、往購買走。</p>
+  <div class="hero-meta">
+    <span class="chip">👤 個人接案</span>
+    <span class="chip">✂️ 純剪輯 $2,000／分鐘起</span>
+    <span class="chip">🎬 全案代操 $5,000／分鐘起</span>
+    <span class="chip">📍 可配合新北</span>
+  </div>
+</div>
+
+<!-- 提案說明 -->
+<div class="sec">
+  <div class="sec-label">提案說明</div>
+  <div class="sec-title">關於我，<span>以及我怎麼看這件事</span></div>
+</div>
+
+<div class="letter">
+  <p>
+    很多影片剪得很漂亮，但觀眾滑過去就忘了。<strong>真正有用的短影音，是讓人停下來、看完、然後想做什麼。</strong>
+    那個「想做什麼」——買、追蹤、私訊你——才是一支影片存在的理由。
+  </p>
+  <p>
+    我做每一支影片的出發點不是「看起來好看」，而是：<span class="accent">這支影片要讓觀眾走到哪一步？</span>
+    腳本怎麼鉤人、節奏怎麼帶情緒、音樂怎麼讓人留在畫面裡——這些不是後製技巧，是變現邏輯。
+  </p>
+  <p>
+    你說風格要輕快、吸睛、有趣，這是我的強項。
+    我不用版權音樂套模板——<strong>我會為你的品牌氛圍訂製專屬音樂</strong>，讓你的影片有自己的聲音識別，別人學不走。
+  </p>
+  <p>
+    個人接案、可配合申報勞報單。長期配合的話，習慣每月初對一次方向，其他時間照跑，你不需要一直盯。<span class="accent">你們主要在做哪個品類？</span>讓我知道，我可以給你更具體的提案。
+  </p>
+</div>
+
+<!-- 作品集 -->
+<div class="sec" style="padding-bottom:20px;">
+  <div class="sec-label">作品集</div>
+  <div class="sec-title">三個方向，<span>對應你說的風格需求</span></div>
+</div>
+
+<div class="portfolio-grid">
+  <a class="pf-card" href="https://drive.google.com/file/d/1-KMkoUers1IC-DJ3ROUN10rpLSbM_pZh/view?usp=sharing" target="_blank">
+    <div class="pf-thumb a">⚡</div>
+    <div class="pf-info">
+      <div class="pf-tag">輕快</div>
+      <div class="pf-name">節奏流暢、帶著走</div>
+      <div class="pf-url">drive.google.com ↗</div>
+      <div class="pf-arrow">點擊觀看 →</div>
+    </div>
+  </a>
+  <a class="pf-card" href="https://drive.google.com/file/d/1R50IWxxHn0GelsVc6Buq3LhFPCsnurOL/view?usp=sharing" target="_blank">
+    <div class="pf-thumb b">🎯</div>
+    <div class="pf-info">
+      <div class="pf-tag">吸睛</div>
+      <div class="pf-name">開場三秒、讓人停下</div>
+      <div class="pf-url">drive.google.com ↗</div>
+      <div class="pf-arrow">點擊觀看 →</div>
+    </div>
+  </a>
+  <a class="pf-card" href="https://drive.google.com/file/d/1pGZO5nNnGf6-LUTCNagM-e1iq0oa9LrH/view?usp=sharing" target="_blank">
+    <div class="pf-thumb c">✨</div>
+    <div class="pf-info">
+      <div class="pf-tag">有趣</div>
+      <div class="pf-name">看完會想分享的感覺</div>
+      <div class="pf-url">drive.google.com ↗</div>
+      <div class="pf-arrow">點擊觀看 →</div>
+    </div>
+  </a>
+</div>
+
+<!-- 報價 -->
+<div class="sec">
+  <div class="sec-label">合作方案</div>
+  <div class="sec-title">兩種方式，<span>依你現在的狀況選</span></div>
+</div>
+
+<div class="quote-wrap">
+
+  <!-- 方案 A -->
+  <div class="plan-card">
+    <div class="plan-head">
+      <div class="plan-head-left">
+        <div class="plan-tag">方案 A</div>
+        <div class="plan-name">純剪輯合作</div>
+      </div>
+      <div class="plan-price-block">
+        <div class="plan-price">$2,000</div>
+        <div class="plan-price-unit">每分鐘（含稅）</div>
+      </div>
+    </div>
+    <div class="plan-body">
+      <div class="plan-item">
+        <div class="plan-icon">✂️</div>
+        <div>
+          <div class="plan-item-title">後製剪輯</div>
+          <div class="plan-item-desc">精準節奏剪接，開場三秒就鉤人，帶觀眾一路走到最後</div>
+        </div>
+      </div>
+      <div class="plan-item">
+        <div class="plan-icon">🎨</div>
+        <div>
+          <div class="plan-item-title">調光調色</div>
+          <div class="plan-item-desc">依品牌氛圍客製化色調，讓視覺有記憶點</div>
+        </div>
+      </div>
+      <div class="plan-item">
+        <div class="plan-icon">🎵</div>
+        <div>
+          <div class="plan-item-title">訂製專屬音樂</div>
+          <div class="plan-item-desc">不用版權音樂套模板——為你的品牌風格製作精準氛圍音樂，別人學不走</div>
+        </div>
+      </div>
+      <div class="plan-item">
+        <div class="plan-icon">💬</div>
+        <div>
+          <div class="plan-item-title">字幕排版</div>
+          <div class="plan-item-desc">強化閱讀體驗，靜音觀看也能完整傳遞訊息</div>
+        </div>
+      </div>
+      <div class="plan-highlight">
+        <strong>適合：</strong>你已有拍攝素材，需要剪輯讓它發揮最大效果。每支含 2 次修改，收到素材後 <strong>3 個工作天</strong>交初稿。
+      </div>
+    </div>
+  </div>
+
+  <!-- 方案 B -->
+  <div class="plan-card featured">
+    <div class="plan-head">
+      <div class="plan-head-left">
+        <div class="featured-badge">推薦方案</div>
+        <div class="plan-tag">方案 B</div>
+        <div class="plan-name">全案代操</div>
+      </div>
+      <div class="plan-price-block">
+        <div class="plan-price">$5,000</div>
+        <div class="plan-price-unit">每分鐘（含稅）</div>
+      </div>
+    </div>
+    <div class="plan-body">
+      <div class="plan-item">
+        <div class="plan-icon">📝</div>
+        <div>
+          <div class="plan-item-title">腳本企劃</div>
+          <div class="plan-item-desc">不走套路——每支腳本都追求耳目一新的切角，同時把變現邏輯埋進內容裡，看完就想行動</div>
+        </div>
+      </div>
+      <div class="plan-item">
+        <div class="plan-icon">🎥</div>
+        <div>
+          <div class="plan-item-title">現場拍攝</div>
+          <div class="plan-item-desc">新北地區，半天拍攝，含基本場地規劃</div>
+        </div>
+      </div>
+      <div class="plan-item">
+        <div class="plan-icon">✂️</div>
+        <div>
+          <div class="plan-item-title">後製全包</div>
+          <div class="plan-item-desc">剪輯 ／ 調光調色 ／ 訂製音樂 ／ 字幕，完整輸出可直接發佈</div>
+        </div>
+      </div>
+      <div class="plan-item">
+        <div class="plan-icon">🔄</div>
+        <div>
+          <div class="plan-item-title">長期配合節奏</div>
+          <div class="plan-item-desc">每月初對齊方向，月結付款，需簽合作合約</div>
+        </div>
+      </div>
+      <div class="plan-highlight">
+        <strong>適合：</strong>想把內容做成穩定變現系統，不只是拍好看。腳本確認後 <strong>5 個工作天</strong>交初稿，每支含 2 次修改。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 配合條件 -->
+<div class="sec" style="padding-bottom:20px;">
+  <div class="sec-label">配合條件</div>
+  <div class="sec-title">其他說明</div>
+</div>
+
+<div class="terms-grid">
+  <div class="terms-card">
+    <div class="terms-title">📋 發票 ／ 報稅</div>
+    <div class="terms-row">個人合作配合申報勞報單</div>
+    <div class="terms-row">如有需要可討論其他開立方式</div>
+  </div>
+  <div class="terms-card">
+    <div class="terms-title">💰 付款方式</div>
+    <div class="terms-row">純剪輯：每支交件後結算</div>
+    <div class="terms-row">全案代操：月結，合約制</div>
+  </div>
+  <div class="terms-card">
+    <div class="terms-title">🗓️ 交件時間</div>
+    <div class="terms-row">純剪輯：收素材後 3 工作天初稿</div>
+    <div class="terms-row">全案代操：腳本確認後 5 工作天</div>
+  </div>
+  <div class="terms-card">
+    <div class="terms-title">✏️ 修改次數</div>
+    <div class="terms-row">每支含 2 次修改</div>
+    <div class="terms-row">超過另行議定</div>
+  </div>
+</div>
+
+<!-- CLOSING -->
+<div class="closing">
+  <div class="closing-text">每支影片都是<br><em>一個讓觀眾決定的機會</em></div>
+  <div class="closing-sub">我想幫你把這個機會的成功率拉到最高。</div>
+  <div class="closing-handle">@story.c_rb</div>
+</div>
+
+<footer>
+  <div>story.c_rb ／ 品牌故事創作者 ／ 多媒體製作人</div>
+  <div>2026.04.15</div>
+</footer>
+
+</body>
+</html>
